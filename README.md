@@ -4,6 +4,8 @@ A full-stack Java web application for publishing and managing Data Structures an
 
 This project was built to practice backend web development fundamentals, database design, security best practices, and Java EE application architecture.
 
+> This is a three-person university team project.
+
 > **Demo Project Notice**
 >
 > This project is built for educational, portfolio, and local demonstration purposes only.
@@ -386,6 +388,12 @@ Current limitations include:
 - **Deployment:** Production deployment, monitoring, and automated CI/CD pipelines are outside the current project scope.
 
 These limitations reflect the project's current scope and may be addressed in future improvements.
+
+---
+
+## Team Project
+
+Developed by a team of three students as a university project. The project demonstrates MVC web development, secure authentication and authorization, database integration, and content management.
 
 ---
 
