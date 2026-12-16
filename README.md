@@ -373,6 +373,22 @@ This project demonstrates practical experience with:
 
 ---
 
+## Known Limitations
+
+This project is developed primarily for educational and portfolio purposes. It is intended to run in a local development environment rather than as a production-ready application.
+
+Current limitations include:
+
+- **Local Development:** Database configuration and application setup are designed for local execution.
+- **Security:** Demo credentials and development-oriented configurations are provided for demonstration purposes. Additional security hardening is required before production use.
+- **Testing:** Automated unit and integration test coverage is currently limited.
+- **Scalability:** The application has not been optimized or tested for high traffic or large-scale deployment.
+- **Deployment:** Production deployment, monitoring, and automated CI/CD pipelines are outside the current project scope.
+
+These limitations reflect the project's current scope and may be addressed in future improvements.
+
+---
+
 ## License
 
 This project was developed for educational and portfolio purposes.
