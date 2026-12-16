@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+nbproject/private/
+nb-configuration.xml
+.vscode/
+
+# File cấu hình có mật khẩu DB: KHÔNG commit (dùng db.properties.example làm mẫu)
+src/main/resources/db.properties

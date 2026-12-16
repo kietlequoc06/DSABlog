@@ -1,0 +1,67 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%--
+    Thanh điều hướng dùng chung.
+    Lưu đối tượng dsablog.model.User vào session với khóa "loggedUser".
+    Thanh này đọc loggedUser.name và loggedUser.role ("ADMIN" hoặc "AUTHOR").
+--%>
+<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="<c:url value='/'/>">DSA Blog</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="<c:url value='/'/>">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="<c:url value='/posts'/>">Bài viết</a></li>
+                <c:if test="${not empty sessionScope.loggedUser}">
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/posts'/>">Quản lý bài viết</a></li>
+                    <c:if test="${sessionScope.loggedUser.role == 'ADMIN'}">
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/comments'/>">Bình luận</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/category'/>">Danh mục</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/stat'/>">Thống kê</a></li>
+                    </c:if>
+                </c:if>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <c:choose>
+                    <c:when test="${not empty sessionScope.loggedUser}">
+                        <span class="navbar-text">Xin chào, <c:out value="${sessionScope.loggedUser.name}"/></span>
+                        <%-- Đăng xuất dùng POST vì nó thay đổi trạng thái (hủy session) --%>
+                        <form method="post" action="<c:url value='/logout'/>" class="d-inline">
+                            <%@ include file="/WEB-INF/views/layout/csrf.jspf" %>
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Đăng xuất</button>
+                        </form>
+                    </c:when>
+                    <c:otherwise>
+                        <a class="btn btn-sm btn-outline-secondary" href="<c:url value='/login'/>">Đăng nhập</a>
+                        <a class="btn btn-sm btn-primary" href="<c:url value='/register'/>">Đăng ký</a>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<%-- Thông báo flash (tự động xóa sau khi hiển thị) --%>
+<c:if test="${not empty sessionScope.flashSuccess}">
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <c:out value="${sessionScope.flashSuccess}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    </div>
+    <c:remove var="flashSuccess" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+    <div class="container mt-3">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <c:out value="${sessionScope.flashError}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    </div>
+    <c:remove var="flashError" scope="session"/>
+</c:if>

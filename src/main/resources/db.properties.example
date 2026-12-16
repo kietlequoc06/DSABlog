@@ -1,0 +1,10 @@
+# Sao chép file này thành db.properties (cùng thư mục) rồi sửa lại.
+# KHÔNG commit db.properties lên git (đã có trong .gitignore).
+#
+# Thứ tự ưu tiên khi đọc cấu hình:
+#   biến môi trường -> -D (system property) -> file db.properties -> giá trị mặc định
+DB_HOST=localhost
+DB_PORT=1433
+DB_NAME=dsablog
+DB_USER=sa
+DB_PWD=doi_thanh_mat_khau_cua_ban
