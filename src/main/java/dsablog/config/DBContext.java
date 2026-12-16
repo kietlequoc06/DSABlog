@@ -18,7 +18,8 @@ import java.util.logging.Logger;
  *
  * <p>Cấu hình được đọc theo thứ tự ưu tiên:
  * biến môi trường, rồi -D (system property), rồi file db.properties, rồi giá trị mặc định.
- * Các khóa: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PWD (DB_PWD không có mặc định).
+ * Các khóa: DB_HOST (mặc định: localhost), DB_PORT (mặc định: 1433), DB_NAME (mặc định: dsablog),
+ * DB_USER (mặc định: sa), DB_PWD (mặc định: 123456, chỉ dùng cho phát triển/demo cục bộ).
  */
 public final class DBContext {
 

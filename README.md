@@ -4,6 +4,12 @@ A full-stack Java web application for publishing and managing Data Structures an
 
 This project was built to practice backend web development fundamentals, database design, security best practices, and Java EE application architecture.
 
+> **Demo Project Notice**
+>
+> This project is built for educational, portfolio, and local demonstration purposes only.
+> The default administrator account is intended strictly for local demo use, and the default database configuration is intended for development environments only.
+> Using these default credentials or configurations in a production deployment is strongly discouraged.
+
 ---
 
 ## Overview
@@ -241,6 +247,8 @@ docker run \
 > Replace `YourPassword_123` with a strong password that meets SQL Server's password requirements.
 
 ### 2. Create the Database
+
+> **Warning:** Running `database/setup.sql` will **drop the existing `dsablog` database and permanently delete all its data** if it already exists before recreating it. Back up any existing data before executing this script, and only run it when you intend to initialize or reset the database for a local/demo environment.
 
 Execute the following SQL script:
 
