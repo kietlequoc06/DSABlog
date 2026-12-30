@@ -15,11 +15,11 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Xử lý bình luận:
- * - POST /comment: gửi bình luận mới.
- * - POST /comment/hide: ẩn bình luận (chỉ ADMIN hoặc tác giả bài viết).
- * - POST /comment/unhide: hiện lại bình luận đã ẩn (chỉ ADMIN hoặc tác giả bài viết).
- * - POST /comment/delete: xóa vĩnh viễn bình luận (ADMIN, tác giả bài viết hoặc chính người viết bình luận).
+ * Handle comments:
+ * - POST /comment: submit a new comment.
+ * - POST /comment/hide: hide a comment (ADMIN or post author only).
+ * - POST /comment/unhide: unhide a hidden comment (ADMIN or post author only).
+ * - POST /comment/delete: permanently delete a comment (ADMIN, post author, or comment author).
  */
 @WebServlet(name = "CommentServlet", urlPatterns = {"/comment", "/comment/hide", "/comment/unhide", "/comment/delete"})
 public class CommentServlet extends HttpServlet {
@@ -71,7 +71,7 @@ public class CommentServlet extends HttpServlet {
         }
 
         if (content == null || content.trim().isEmpty() || content.trim().length() > 2000) {
-            // Nội dung rỗng hoặc quá 2000 ký tự -> bỏ qua và quay lại trang bài viết
+            // Empty content or content longer than 2,000 characters -> ignore it and return to the post page
             response.sendRedirect(request.getContextPath() + "/post?id=" + postId + "#comments-section");
             return;
         }
@@ -79,7 +79,7 @@ public class CommentServlet extends HttpServlet {
         try {
             Post post = postDAO.findById(postId);
             if (post == null) {
-                // Bài không tồn tại hoặc bị ẩn thì không cho bình luận
+                // Do not allow comments if the post does not exist or is hidden
                 response.sendError(HttpServletResponse.SC_NOT_FOUND, "Bài viết không tồn tại");
                 return;
             }
@@ -91,7 +91,7 @@ public class CommentServlet extends HttpServlet {
 
             commentDAO.insert(comment);
 
-            // Post/Redirect/Get chống gửi lặp bình luận khi reload
+            // Post/Redirect/Get prevents duplicate comment submissions when reloading
             response.sendRedirect(request.getContextPath() + "/post?id=" + postId + "#comments-section");
         } catch (SQLException e) {
             throw new ServletException("Lỗi khi thêm bình luận", e);
@@ -129,7 +129,7 @@ public class CommentServlet extends HttpServlet {
                 return;
             }
 
-            // Kiểm tra phân quyền: chỉ ADMIN hoặc chính tác giả bài viết mới được ẩn/hiện bình luận
+            // Check authorization: only ADMIN or the post author can hide/unhide comments
             if (!loggedUser.isAdmin() && loggedUser.getId() != post.getAuthorId()) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Bạn không có quyền thay đổi trạng thái bình luận này");
                 return;
@@ -191,7 +191,7 @@ public class CommentServlet extends HttpServlet {
                 return;
             }
 
-            // Quyền xóa bình luận: ADMIN, tác giả bài viết hoặc chính người viết bình luận
+            // Comment deletion permissions: ADMIN, post author, or comment author
             boolean canDelete = loggedUser.isAdmin()
                     || loggedUser.getId() == comment.getUserId()
                     || loggedUser.getId() == post.getAuthorId();

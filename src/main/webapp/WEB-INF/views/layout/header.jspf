@@ -16,17 +16,19 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<c:url value='/'/>">Trang chủ</a></li>
                 <li class="nav-item"><a class="nav-link" href="<c:url value='/posts'/>">Bài viết</a></li>
-                <c:if test="${not empty sessionScope.loggedUser}">
+                    <c:if test="${not empty sessionScope.loggedUser}">
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/posts'/>">Quản lý bài viết</a></li>
-                    <c:if test="${sessionScope.loggedUser.role == 'ADMIN'}">
+                        <c:if test="${sessionScope.loggedUser.role == 'ADMIN'}">
                         <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/comments'/>">Bình luận</a></li>
                         <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/category'/>">Danh mục</a></li>
                         <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/stat'/>">Thống kê</a></li>
+                        </c:if>
                     </c:if>
-                </c:if>
             </ul>
 
             <div class="d-flex align-items-center gap-2">
+                <%-- Nút chuyển ngôn ngữ Việt/Anh --%>
+                <button type="button" id="btnNgonNgu" class="btn btn-sm btn-outline-primary">English</button>
                 <c:choose>
                     <c:when test="${not empty sessionScope.loggedUser}">
                         <span class="navbar-text">Xin chào, <c:out value="${sessionScope.loggedUser.name}"/></span>

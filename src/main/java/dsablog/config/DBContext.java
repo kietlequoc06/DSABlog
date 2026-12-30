@@ -10,16 +10,19 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Tạo kết nối tới SQL Server.
+ * Creates a connection to SQL Server.
  *
- * <p>Mỗi lần gọi {@link #getConnection()} trả về một kết nối MỚI, nơi gọi phải tự đóng nó
- * (dùng try-with-resources). Ở mức cơ bản chưa dùng connection pool; sau này nâng cấp
- * thì chỉ cần sửa file này.
+ * <p>
+ * Each call to {@link #getConnection()} returns a NEW connection, which the
+ * caller must close (use try-with-resources). No connection pool is used at
+ * this basic level; to upgrade later only this file needs to be changed.
  *
- * <p>Cấu hình được đọc theo thứ tự ưu tiên:
- * biến môi trường, rồi -D (system property), rồi file db.properties, rồi giá trị mặc định.
- * Các khóa: DB_HOST (mặc định: localhost), DB_PORT (mặc định: 1433), DB_NAME (mặc định: dsablog),
- * DB_USER (mặc định: sa), DB_PWD (mặc định: 123456, chỉ dùng cho phát triển/demo cục bộ).
+ * <p>
+ * Configuration is read in the following priority order: environment variables,
+ * then -D (system properties), then db.properties, and finally default values.
+ * Keys: DB_HOST (default: localhost), DB_PORT (default: 1433), DB_NAME
+ * (default: dsablog), DB_USER (default: sa), DB_PWD (default: 123456, for local
+ * development/demo only).
  */
 public final class DBContext {
 
@@ -28,7 +31,7 @@ public final class DBContext {
 
     static {
         try {
-            // Nạp driver tường minh để chắc chắn chạy được khi triển khai trên Tomcat.
+            // Explicitly load the driver to ensure it works when deployed on Tomcat.
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
         } catch (ClassNotFoundException e) {
             throw new ExceptionInInitializerError("Không tìm thấy driver mssql-jdbc trong classpath: " + e);
@@ -72,8 +75,8 @@ public final class DBContext {
                     + "(biến môi trường, -DDB_PWD=... hoặc file db.properties).");
         }
 
-        // trustServerCertificate=true chỉ dành cho môi trường phát triển (SQL Server cục bộ
-        // dùng chứng chỉ tự ký). Khi triển khai thật hãy cài chứng chỉ hợp lệ và bỏ tùy chọn này.
+        // trustServerCertificate=true is for development environments only (local SQL Server
+        // uses a self-signed certificate). For production deployment, install a valid certificate and remove this option.
         String url = "jdbc:sqlserver://%s:%s;databaseName=%s;encrypt=true;trustServerCertificate=true"
                 .formatted(
                         config("DB_HOST", "localhost"),

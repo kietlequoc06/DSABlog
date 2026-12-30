@@ -1,12 +1,12 @@
 package dsablog.model;
 
-/** Danh mục chủ đề, ví dụ: Array, Linked List, Tree... */
+/** Topic category, for example: Array, Linked List, Tree... */
 public class Category {
 
     private int id;
     private String name;
     private String description;
-    private int postCount; // Số lượng bài viết thuộc danh mục (dùng cho quản trị/thống kê)
+    private int postCount; // Number of posts in the category (for administration/statistics)
 
     public int getId() {
         return id;

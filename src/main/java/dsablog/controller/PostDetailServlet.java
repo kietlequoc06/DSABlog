@@ -16,7 +16,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Trang chi tiết bài viết (/post?id=...).
+ * Post detail page (/post?id=...).
  */
 @WebServlet(name = "PostDetailServlet", urlPatterns = {"/post"})
 public class PostDetailServlet extends HttpServlet {
@@ -46,12 +46,12 @@ public class PostDetailServlet extends HttpServlet {
         try {
             Post post = postDAO.findById(id);
             if (post == null) {
-                // Bài không tồn tại hoặc đã bị ẩn
+                // The post does not exist or has been hidden
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
                 return;
             }
 
-            // Tăng số lượt xem mỗi lần xem
+            // Increment the view count on each visit
             postDAO.increaseViewCount(id);
             post.setViewCount(post.getViewCount() + 1);
 
@@ -60,7 +60,7 @@ public class PostDetailServlet extends HttpServlet {
             boolean canModerateComments = loggedUser != null
                     && (loggedUser.isAdmin() || loggedUser.getId() == post.getAuthorId());
 
-            // ADMIN / tác giả bài thấy cả bình luận đã ẩn để có thể hiện lại
+            // ADMIN / post authors can also see hidden comments so they can unhide them
             List<Comment> comments = canModerateComments
                     ? commentDAO.findByPostIdForModerator(id)
                     : commentDAO.findByPostId(id);

@@ -3,12 +3,12 @@ package dsablog.model;
 import java.sql.Timestamp;
 
 /**
- * Bài viết. Dùng java.sql.Timestamp (là java.util.Date) cho createdAt để
- * thẻ &lt;fmt:formatDate&gt; của JSTL định dạng được.
+ * A post. Use java.sql.Timestamp (a java.util.Date) for createdAt so that
+ * the JSTL &lt;fmt:formatDate&gt; tag can format it.
  *
- * <p>authorName và categoryName không phải cột của bảng Post: chúng được JOIN
- * từ bảng Users/Category để JSP hiển thị trực tiếp.
- * Khi lấy DANH SÁCH bài, không đọc cột content (có thể rất dài).
+ * <p>authorName and categoryName are not columns in the Post table; they are JOINed
+ * from the Users/Category tables for direct display in JSP.
+ * When retrieving a POST LIST, do not read the content column (it can be very long).
  */
 public class Post {
 
@@ -17,7 +17,7 @@ public class Post {
     private int categoryId;
     private String title;
     private String content;      // Markdown
-    private String difficulty;   // EASY | MEDIUM | HARD | null (bài lý thuyết)
+    private String difficulty;   // EASY | MEDIUM | HARD | null (theory post)
     private String timeComplexity;
     private String spaceComplexity;
     private String problemUrl;
@@ -25,7 +25,7 @@ public class Post {
     private int viewCount;
     private Timestamp createdAt;
 
-    // Dữ liệu JOIN để hiển thị
+    // JOIN data for display
     private String authorName;
     private String categoryName;
 

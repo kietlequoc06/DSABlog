@@ -14,9 +14,9 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Quản lý danh sách bài viết (/admin/posts):
- * - ADMIN: xem được tất cả các bài của mọi tác giả (kể cả bài ẩn).
- * - AUTHOR: chỉ xem được bài viết của chính mình.
+ * Manage the post list (/admin/posts):
+ * - ADMIN: can view all posts by all authors, including hidden posts.
+ * - AUTHOR: can only view their own posts.
  */
 @WebServlet(name = "AdminPostListServlet", urlPatterns = {"/admin/posts"})
 public class AdminPostListServlet extends HttpServlet {

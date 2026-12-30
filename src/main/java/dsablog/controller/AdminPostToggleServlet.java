@@ -13,8 +13,8 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Ẩn hoặc hiện bài viết (/admin/posts/toggle-hidden).
- * Thay thế cho việc xóa cứng để bảo toàn toàn vẹn dữ liệu (khóa ngoại với Comment).
+ * Hide or unhide a post (/admin/posts/toggle-hidden).
+ * This replaces hard deletion to preserve data integrity (foreign key relationship with Comment).
  */
 @WebServlet(name = "AdminPostToggleServlet", urlPatterns = {"/admin/posts/toggle-hidden"})
 public class AdminPostToggleServlet extends HttpServlet {

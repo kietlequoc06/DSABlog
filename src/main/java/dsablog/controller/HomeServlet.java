@@ -10,10 +10,10 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Trang chủ.
+ * Home page.
  *
- * <p>Lưu ý: dùng "" (gốc ứng dụng) chứ KHÔNG dùng "/" làm urlPattern. Pattern "/" sẽ biến servlet
- * này thành default servlet và chặn luôn các file tĩnh như /css/site.css.
+ * <p>Note: use "" (application root) instead of "/" as the urlPattern. The "/" pattern would turn this servlet
+ * into the default servlet and block static files such as /css/site.css.
  */
 @WebServlet(name = "HomeServlet", urlPatterns = {"", "/home"})
 public class HomeServlet extends HttpServlet {
@@ -29,7 +29,7 @@ public class HomeServlet extends HttpServlet {
         try {
             request.setAttribute("latestPosts", postDAO.findLatest(LATEST_POSTS));
         } catch (SQLException e) {
-            // Container sẽ ghi log đầy đủ và hiển thị trang lỗi 500 (xem web.xml).
+            // The container will log the full error and display the 500 error page (see web.xml).
             throw new ServletException("Không đọc được danh sách bài viết", e);
         }
         request.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(request, response);

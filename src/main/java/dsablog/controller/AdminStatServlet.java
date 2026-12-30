@@ -16,10 +16,10 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Thống kê hệ thống (/admin/stat) - Dành riêng cho ADMIN.
- * - Tổng số bài viết, bình luận, người dùng.
- * - Phân bổ bài viết theo danh mục.
- * - Top 5 bài viết nhiều lượt xem nhất.
+ * System statistics (/admin/stat) - For ADMIN only.
+ * - Total number of posts, comments, and users.
+ * - Post distribution by category.
+ * - Top 5 most-viewed posts.
  */
 @WebServlet(name = "AdminStatServlet", urlPatterns = {"/admin/stat"})
 public class AdminStatServlet extends HttpServlet {

@@ -10,12 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Truy vấn bảng Category. DAO này không giữ trạng thái.
+ * Queries the Category table. This DAO is stateless.
  */
 public class CategoryDAO {
 
     /**
-     * Lấy toàn bộ danh mục, sắp xếp theo tên tăng dần.
+     * Get all categories, sorted by name in ascending order.
      */
     public List<Category> findAll() throws SQLException {
         String sql = "SELECT id, name, description FROM Category ORDER BY name ASC";
@@ -36,7 +36,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Tìm danh mục theo id.
+     * Find a category by ID.
      */
     public Category findById(int id) throws SQLException {
         String sql = "SELECT id, name, description FROM Category WHERE id = ?";
@@ -57,7 +57,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Kiểm tra tên danh mục đã tồn tại chưa (có thể loại trừ một ID khi sửa).
+     * Check whether a category name already exists (an ID can be excluded when editing).
      */
     public boolean existsByName(String name, Integer excludeId) throws SQLException {
         String sql = "SELECT 1 FROM Category WHERE name = ?"
@@ -75,7 +75,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Thêm danh mục mới.
+     * Add a new category.
      */
     public void insert(Category category) throws SQLException {
         String sql = "INSERT INTO Category (name, description) VALUES (?, ?)";
@@ -88,7 +88,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Cập nhật thông tin danh mục.
+     * Update category information.
      */
     public void update(Category category) throws SQLException {
         String sql = "UPDATE Category SET name = ?, description = ? WHERE id = ?";
@@ -102,7 +102,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Xóa danh mục (chỉ thực hiện khi không còn bài viết nào thuộc danh mục này).
+     * Delete a category (only if no posts belong to it).
      */
     public void delete(int id) throws SQLException {
         String sql = "DELETE FROM Category WHERE id = ?";
@@ -114,7 +114,7 @@ public class CategoryDAO {
     }
 
     /**
-     * Lấy toàn bộ danh mục kèm số lượng bài viết thuộc từng danh mục (dùng cho quản trị và thống kê).
+     * Get all categories with their post counts (for administration and statistics).
      */
     public List<Category> findAllWithPostCount() throws SQLException {
         String sql = """

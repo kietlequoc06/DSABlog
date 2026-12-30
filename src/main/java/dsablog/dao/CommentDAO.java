@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Truy vấn bảng Comment.
+ * Queries the Comment table.
  */
 public class CommentDAO {
 
     /**
-     * Lấy các bình luận công khai (isHidden = 0) của một bài viết, mới nhất xếp trước.
-     * JOIN với bảng Users để lấy tên người bình luận.
+     * Get public comments (isHidden = 0) for a post, newest first.
+     * JOIN the Users table to retrieve each commenter's name.
      */
     public List<Comment> findByPostId(int postId) throws SQLException {
         return findByPostId(postId, false);
     }
 
     /**
-     * Lấy mọi bình luận của bài viết, kể cả đã ẩn — dùng cho ADMIN / tác giả bài viết.
+     * Get all comments for a post, including hidden ones — for ADMIN / post authors.
      */
     public List<Comment> findByPostIdForModerator(int postId) throws SQLException {
         return findByPostId(postId, true);
@@ -54,7 +54,7 @@ public class CommentDAO {
     }
 
     /**
-     * Toàn bộ bình luận hệ thống (kèm tiêu đề bài viết) cho trang quản trị ADMIN.
+     * Get all system comments (including post titles) for the ADMIN dashboard.
      */
     public List<Comment> findAllForAdmin() throws SQLException {
         String sql = """
@@ -80,7 +80,7 @@ public class CommentDAO {
     }
 
     /**
-     * Tìm một bình luận theo id (kể cả bị ẩn), dùng để kiểm tra quyền trước khi ẩn/hiện.
+     * Find a comment by ID (including hidden comments), to check permissions before hiding/unhiding.
      */
     public Comment findById(int id) throws SQLException {
         String sql = """
@@ -104,7 +104,7 @@ public class CommentDAO {
     }
 
     /**
-     * Thêm bình luận mới.
+     * Add a new comment.
      */
     public void insert(Comment comment) throws SQLException {
         String sql = """
@@ -121,7 +121,7 @@ public class CommentDAO {
     }
 
     /**
-     * Đổi trạng thái ẩn/hiện của bình luận.
+     * Change a comment's hidden/visible status.
      */
     public void setHidden(int id, boolean hidden) throws SQLException {
         String sql = "UPDATE Comment SET isHidden = ? WHERE id = ?";
@@ -134,7 +134,7 @@ public class CommentDAO {
     }
 
     /**
-     * Xóa vĩnh viễn một bình luận theo id.
+     * Permanently delete a comment by ID.
      */
     public void delete(int id) throws SQLException {
         String sql = "DELETE FROM Comment WHERE id = ?";
@@ -146,7 +146,7 @@ public class CommentDAO {
     }
 
     /**
-     * Đếm tổng số bình luận toàn hệ thống (dùng cho thống kê khu quản trị).
+     * Count all comments in the system (for admin statistics).
      */
     public int countAll() throws SQLException {
         String sql = "SELECT COUNT(*) FROM Comment";

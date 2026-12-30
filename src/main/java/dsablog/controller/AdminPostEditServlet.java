@@ -17,8 +17,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Chỉnh sửa bài viết (/admin/posts/edit?id=...).
- * Kiểm tra phân quyền ở phía máy chủ: chỉ ADMIN hoặc chính tác giả bài viết mới được sửa.
+ * Edit a post (/admin/posts/edit?id=...).
+ * Perform server-side authorization checks: only ADMIN or the post's author can edit it.
  */
 @WebServlet(name = "AdminPostEditServlet", urlPatterns = {"/admin/posts/edit"})
 public class AdminPostEditServlet extends HttpServlet {
@@ -60,7 +60,7 @@ public class AdminPostEditServlet extends HttpServlet {
                 return;
             }
 
-            // Kiểm tra phân quyền: AUTHOR chỉ được sửa bài của chính mình
+            // Check authorization: AUTHOR can only edit their own posts
             if (!loggedUser.isAdmin() && loggedUser.getId() != post.getAuthorId()) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Bạn không có quyền sửa bài viết này");
                 return;

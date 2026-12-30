@@ -14,8 +14,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Quản lý danh mục (/admin/category) - Dành riêng cho ADMIN.
- * Danh sách, thêm mới, chỉnh sửa và xóa danh mục (chỉ khi không còn bài viết nào).
+ * Manage categories (/admin/category) - For ADMIN only.
+ * List, add, edit, and delete categories (only when no posts remain in the category).
  */
 @WebServlet(name = "AdminCategoryServlet", urlPatterns = {"/admin/category"})
 public class AdminCategoryServlet extends HttpServlet {

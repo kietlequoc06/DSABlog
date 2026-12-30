@@ -13,9 +13,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Xử lý xóa bài viết (/admin/posts/delete).
- * - ADMIN: có thể xóa bất kỳ bài viết nào.
- * - AUTHOR: chỉ có thể xóa bài viết do chính mình đăng.
+ * Handle post deletion (/admin/posts/delete).
+ * - ADMIN: can delete any post.
+ * - AUTHOR: can only delete posts they created.
  */
 @WebServlet(name = "AdminPostDeleteServlet", urlPatterns = {"/admin/posts/delete"})
 public class AdminPostDeleteServlet extends HttpServlet {
@@ -54,7 +54,7 @@ public class AdminPostDeleteServlet extends HttpServlet {
                 return;
             }
 
-            // Phân quyền: ADMIN xóa bất kỳ bài nào, AUTHOR chỉ xóa bài của chính mình
+            // Authorization: ADMIN can delete any post; AUTHOR can only delete their own posts
             if (!loggedUser.isAdmin() && loggedUser.getId() != post.getAuthorId()) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Bạn không có quyền xóa bài viết này");
                 return;

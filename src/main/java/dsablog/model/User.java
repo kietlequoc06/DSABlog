@@ -1,8 +1,8 @@
 package dsablog.model;
 
 /**
- * Người dùng. Đối tượng này sẽ được lưu vào session với khóa "loggedUser" (bước 5),
- * nên KHÔNG chứa mật khẩu/hash để tránh rò rỉ thông tin nhạy cảm.
+ * A user. This object is stored in the session under the key "loggedUser" (step 5),
+ * so it must NOT contain a password/hash to prevent sensitive information leaks.
  */
 public class User {
 

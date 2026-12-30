@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Tạo bài viết mới (/admin/posts/new).
+ * Create a new post (/admin/posts/new).
  */
 @WebServlet(name = "AdminPostCreateServlet", urlPatterns = {"/admin/posts/new"})
 public class AdminPostCreateServlet extends HttpServlet {

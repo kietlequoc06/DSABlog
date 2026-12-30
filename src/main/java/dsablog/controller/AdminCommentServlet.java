@@ -12,8 +12,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Quản lý bình luận (/admin/comments) - Dành riêng cho ADMIN.
- * Xem toàn bộ bình luận, ẩn hoặc hiện lại từng bình luận.
+ * Manage comments (/admin/comments) - For ADMIN only.
+ * View all comments and hide or unhide individual comments.
  */
 @WebServlet(name = "AdminCommentServlet", urlPatterns = {"/admin/comments"})
 public class AdminCommentServlet extends HttpServlet {
