@@ -9,13 +9,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Truy vấn bảng Users.
+ * Queries the Users table.
  */
 public class UserDAO {
 
     /**
-     * Tìm thông tin xác thực theo email. Trả về UserAuth (kèm hash mật khẩu và trạng thái enabled)
-     * chỉ dùng riêng cho đăng nhập.
+     * Find authentication information by email. Returns UserAuth (including the password hash and enabled status)
+     * for login only.
      */
     public UserAuth findByEmail(String email) throws SQLException {
         String sql = """
@@ -46,7 +46,7 @@ public class UserDAO {
     }
 
     /**
-     * Kiểm tra xem email đã tồn tại trong CSDL hay chưa.
+     * Check whether the email already exists in the database.
      */
     public boolean existsByEmail(String email) throws SQLException {
         String sql = "SELECT 1 FROM Users WHERE email = ?";
@@ -60,7 +60,7 @@ public class UserDAO {
     }
 
     /**
-     * Thêm tài khoản người dùng mới (mặc định isEnabled = 1).
+     * Add a new user account (isEnabled = 1 by default).
      */
     public void insert(User user, String passwordHash) throws SQLException {
         String sql = """
@@ -78,7 +78,7 @@ public class UserDAO {
     }
 
     /**
-     * Đếm tổng số người dùng (dùng cho thống kê ở khu quản trị).
+     * Count all users (for admin statistics).
      */
     public int countAll() throws SQLException {
         String sql = "SELECT COUNT(*) FROM Users";

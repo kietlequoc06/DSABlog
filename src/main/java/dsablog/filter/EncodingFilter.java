@@ -8,9 +8,9 @@ import jakarta.servlet.ServletResponse;
 import java.io.IOException;
 
 /**
- * Đặt UTF-8 cho mọi request/response để tiếng Việt không bị lỗi font.
- * Filter này được khai báo trong web.xml (không dùng @WebFilter) để kiểm soát thứ tự chạy:
- * khi thêm filter khác (ví dụ AuthFilter), hãy đặt filter-mapping của nó SAU EncodingFilter.
+ * Set UTF-8 for all requests/responses to prevent Vietnamese character encoding issues.
+ * This filter is declared in web.xml (not with @WebFilter) to control execution order:
+ * when adding another filter (e.g. AuthFilter), place its filter-mapping AFTER EncodingFilter.
  */
 public class EncodingFilter implements Filter {
 

@@ -7,7 +7,7 @@ import java.security.MessageDigest;
 import java.util.UUID;
 
 /**
- * Tiện ích quản lý mã bảo vệ chống CSRF (Cross-Site Request Forgery).
+ * Utility for managing CSRF (Cross-Site Request Forgery) protection tokens.
  */
 public final class CsrfUtil {
 
@@ -19,7 +19,7 @@ public final class CsrfUtil {
     }
 
     /**
-     * Lấy token hiện tại trong session hoặc tạo mới nếu chưa có.
+     * Get the current token from the session or create one if it does not exist.
      */
     public static String getToken(HttpSession session) {
         if (session == null) {
@@ -34,14 +34,14 @@ public final class CsrfUtil {
     }
 
     /**
-     * Lấy token, tự động tạo session nếu cần để nhúng vào form.
+     * Get the token, automatically creating a session if needed to embed it in a form.
      */
     public static String getToken(HttpServletRequest request) {
         return getToken(request.getSession(true));
     }
 
     /**
-     * Tạo mới token (ví dụ sau khi đăng nhập thành công chống session fixation).
+     * Create a new token (e.g. after successful login to prevent session fixation).
      */
     public static String rotateToken(HttpSession session) {
         if (session == null) {
@@ -53,8 +53,8 @@ public final class CsrfUtil {
     }
 
     /**
-     * Kiểm tra tính hợp lệ của CSRF token gửi lên qua parameter hoặc header.
-     * Dùng MessageDigest.isEqual để chống timing attack.
+     * Validate the CSRF token submitted through a parameter or header.
+     * Use MessageDigest.isEqual to prevent timing attacks.
      */
     public static boolean isValid(HttpServletRequest request) {
         HttpSession session = request.getSession(false);

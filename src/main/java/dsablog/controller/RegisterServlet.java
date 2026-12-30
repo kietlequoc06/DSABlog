@@ -14,8 +14,8 @@ import java.sql.SQLException;
 import java.util.regex.Pattern;
 
 /**
- * Xử lý đăng ký tài khoản mới (/register).
- * Mọi tài khoản tự đăng ký đều có quyền AUTHOR.
+ * Handle new account registration (/register).
+ * All self-registered accounts are assigned the AUTHOR role.
  */
 @WebServlet(name = "RegisterServlet", urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
@@ -77,7 +77,7 @@ public class RegisterServlet extends HttpServlet {
                 return;
             }
 
-            // Băm mật khẩu bằng BCrypt cost 10
+            // Hash the password using BCrypt with a cost factor of 10
             String passwordHash = BCrypt.withDefaults().hashToString(10, password.toCharArray());
 
             User newUser = new User();
@@ -87,7 +87,7 @@ public class RegisterServlet extends HttpServlet {
 
             userDAO.insert(newUser, passwordHash);
 
-            // Đặt thông báo thành công và chuyển hướng sang /login
+            // Set the success message and redirect to /login
             HttpSession session = request.getSession(true);
             session.setAttribute("flashSuccess", "Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
             response.sendRedirect(request.getContextPath() + "/login");

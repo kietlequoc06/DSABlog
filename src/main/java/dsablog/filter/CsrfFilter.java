@@ -11,9 +11,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * Filter bảo vệ chống CSRF cho toàn bộ ứng dụng.
- * - Khởi tạo token cho mọi phiên làm việc.
- * - Chặn mọi yêu cầu POST không có CSRF token hợp lệ bằng mã lỗi 403.
+ * Filter that protects the entire application against CSRF.
+ * - Initialize a token for every session.
+ * - Block every POST request without a valid CSRF token with a 403 error.
  */
 public class CsrfFilter implements Filter {
 
@@ -23,7 +23,7 @@ public class CsrfFilter implements Filter {
         if (request instanceof HttpServletRequest httpRequest
                 && response instanceof HttpServletResponse httpResponse) {
 
-            // Đảm bảo session luôn có sẵn CSRF token để các trang JSP render form nhúng vào
+            // Ensure the session always has a CSRF token for JSP pages to embed in forms
             CsrfUtil.getToken(httpRequest);
 
             if ("POST".equalsIgnoreCase(httpRequest.getMethod())) {

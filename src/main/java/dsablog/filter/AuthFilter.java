@@ -14,9 +14,9 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Kiểm tra xác thực và phân quyền cho khu vực /admin/*.
- * - Chưa đăng nhập: chuyển hướng sang /login kèm tham số returnUrl.
- * - Đã đăng nhập nhưng không phải ADMIN truy cập /admin/category, /admin/stat hoặc /admin/comments: trả mã 403 Forbidden.
+ * Check authentication and authorization for the /admin/* area.
+ * - Not logged in: redirect to /login with the returnUrl parameter.
+ * - Logged in but not an ADMIN when accessing /admin/category, /admin/stat, or /admin/comments: return 403 Forbidden.
  */
 public class AuthFilter implements Filter {
 
@@ -30,7 +30,7 @@ public class AuthFilter implements Filter {
             User loggedUser = (session != null) ? (User) session.getAttribute("loggedUser") : null;
 
             if (loggedUser == null) {
-                // Lưu lại URI đang truy cập để đăng nhập xong quay lại đúng trang
+                // Save the current URI so the user can return to the same page after logging in
                 String uri = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
                 String queryString = httpRequest.getQueryString();
                 String target = (queryString != null && !queryString.isBlank()) ? (uri + "?" + queryString) : uri;
@@ -41,7 +41,7 @@ public class AuthFilter implements Filter {
                 return;
             }
 
-            // Kiểm tra quyền ADMIN cho các chức năng danh mục và thống kê
+            // Check ADMIN permissions for category and statistics features
             String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
             if (path.startsWith("/admin/category") || path.startsWith("/admin/stat")
                     || path.startsWith("/admin/comments")) {

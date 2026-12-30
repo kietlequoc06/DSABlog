@@ -11,19 +11,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Truy vấn bảng Post. DAO này không giữ trạng thái nên có thể dùng chung giữa các request.
+ * Queries the Post table. This DAO is stateless and can be shared across requests.
  *
- * <p>Quy ước cho mọi DAO trong project:
+ * <p>Conventions for all DAOs in the project:
  * <ul>
- *   <li>Mỗi method tự mở và đóng kết nối (try-with-resources).</li>
- *   <li>Luôn dùng PreparedStatement với dấu ?, không nối chuỗi SQL.</li>
- *   <li>Ném SQLException lên cho servlet xử lý, không nuốt lỗi.</li>
+ *   <li>Each method opens and closes its own connection (try-with-resources).</li>
+ *   <li>Always use PreparedStatement with ? placeholders; never concatenate SQL strings.</li>
+ *   <li>Propagate SQLException to the servlet; do not swallow errors.</li>
  * </ul>
  */
 public class PostDAO {
 
     /**
-     * Lấy các bài mới nhất chưa bị ẩn. Không đọc cột content cho nhẹ.
+     * Get the newest non-hidden posts. Do not read the content column to keep the query lightweight.
      */
     public List<Post> findLatest(int limit) throws SQLException {
         String sql = """
@@ -51,9 +51,9 @@ public class PostDAO {
     }
 
     /**
-     * Tìm bài viết theo id dành cho người xem công khai (chỉ lấy bài isHidden = 0).
-     * Đọc đầy đủ nội dung content và JOIN tên danh mục, tác giả.
-     * Trả về null nếu không tìm thấy hoặc bài bị ẩn.
+     * Find a post by ID for public viewers (only retrieve posts where isHidden = 0).
+     * Read the full content and JOIN category and author names.
+     * Return null if the post is not found or is hidden.
      */
     public Post findById(int id) throws SQLException {
         String sql = """
@@ -80,7 +80,7 @@ public class PostDAO {
     }
 
     /**
-     * Tìm bài viết theo id không lọc isHidden (dùng cho tác vụ quản trị hoặc kiểm tra quyền).
+     * Find a post by ID without filtering isHidden (for admin tasks or permission checks).
      */
     public Post findByIdForAdmin(int id) throws SQLException {
         String sql = """
@@ -107,7 +107,7 @@ public class PostDAO {
     }
 
     /**
-     * Tăng số lượt xem của bài viết thêm 1.
+     * Increment a post's view count by 1.
      */
     public void increaseViewCount(int id) throws SQLException {
         String sql = "UPDATE Post SET viewCount = viewCount + 1 WHERE id = ?";
@@ -119,8 +119,8 @@ public class PostDAO {
     }
 
     /**
-     * Tìm kiếm, lọc và phân trang bài viết công khai (chỉ isHidden = 0).
-     * Sắp xếp mới nhất trước (createdAt DESC, id DESC).
+     * Search, filter, and paginate public posts (only isHidden = 0).
+     * Sort newest first (createdAt DESC, id DESC).
      */
     public List<Post> search(String keyword, Integer categoryId, String difficulty, int page, int pageSize)
             throws SQLException {
@@ -158,7 +158,7 @@ public class PostDAO {
     }
 
     /**
-     * Đếm tổng số bài viết khớp với điều kiện tìm kiếm/lọc công khai.
+     * Count all public posts matching the search/filter conditions.
      */
     public int countSearch(String keyword, Integer categoryId, String difficulty) throws SQLException {
         StringBuilder sql = new StringBuilder("""
@@ -187,7 +187,7 @@ public class PostDAO {
        ===================================================================== */
 
     /**
-     * Lấy toàn bộ bài viết (kể cả bài ẩn) cho ADMIN quản lý.
+     * Get all posts (including hidden posts) for ADMIN management.
      */
     public List<Post> findAllForAdmin() throws SQLException {
         String sql = """
@@ -216,7 +216,7 @@ public class PostDAO {
     }
 
     /**
-     * Lấy danh sách bài viết do một tác giả cụ thể viết (dành cho AUTHOR).
+     * Get posts written by a specific author (for AUTHOR).
      */
     public List<Post> findByAuthorId(int authorId) throws SQLException {
         String sql = """
@@ -248,7 +248,7 @@ public class PostDAO {
     }
 
     /**
-     * Thêm bài viết mới.
+     * Add a new post.
      */
     public void insert(Post post) throws SQLException {
         String sql = """
@@ -276,7 +276,7 @@ public class PostDAO {
     }
 
     /**
-     * Cập nhật thông tin và nội dung bài viết.
+     * Update post information and content.
      */
     public void update(Post post) throws SQLException {
         String sql = """
@@ -310,7 +310,7 @@ public class PostDAO {
     }
 
     /**
-     * Đặt trạng thái ẩn/hiện bài viết.
+     * Set a post's hidden/visible status.
      */
     public void setHidden(int id, boolean hidden) throws SQLException {
         String sql = "UPDATE Post SET isHidden = ? WHERE id = ?";
@@ -323,7 +323,7 @@ public class PostDAO {
     }
 
     /**
-     * Xóa bài viết và toàn bộ bình luận liên quan (dùng transaction).
+     * Delete a post and all related comments (using a transaction).
      */
     public void delete(int id) throws SQLException {
         String deleteCommentsSql = "DELETE FROM Comment WHERE postId = ?";
@@ -351,7 +351,7 @@ public class PostDAO {
     }
 
     /**
-     * Đếm số bài viết thuộc một danh mục (kiểm tra trước khi xóa danh mục).
+     * Count the posts in a category (check before deleting the category).
      */
     public int countByCategoryId(int categoryId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM Post WHERE categoryId = ?";
@@ -368,7 +368,7 @@ public class PostDAO {
     }
 
     /**
-     * Đếm tổng số bài viết toàn hệ thống.
+     * Count all posts in the system.
      */
     public int countAll() throws SQLException {
         String sql = "SELECT COUNT(*) FROM Post";
@@ -383,7 +383,7 @@ public class PostDAO {
     }
 
     /**
-     * Lấy top các bài viết có nhiều lượt xem nhất (dùng cho thống kê).
+     * Get the most-viewed posts (for statistics).
      */
     public List<Post> findTopViewed(int limit) throws SQLException {
         String sql = """

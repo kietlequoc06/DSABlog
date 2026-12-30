@@ -9,8 +9,8 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 /**
- * Xử lý đăng xuất (/logout).
- * Chỉ chấp nhận phương thức POST (yêu cầu CSRF token hợp lệ).
+ * Handle logout (/logout).
+ * Only accept the POST method (a valid CSRF token is required).
  */
 @WebServlet(name = "LogoutServlet", urlPatterns = {"/logout"})
 public class LogoutServlet extends HttpServlet {
@@ -30,7 +30,7 @@ public class LogoutServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Đăng xuất thay đổi trạng thái phiên làm việc nên cấm gọi qua GET
+        // Logout changes session state, so it must not be invoked through GET
         response.sendRedirect(request.getContextPath() + "/");
     }
 }

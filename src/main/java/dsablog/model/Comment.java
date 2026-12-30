@@ -2,7 +2,7 @@ package dsablog.model;
 
 import java.sql.Timestamp;
 
-/** Bình luận dưới một bài viết. "Xóa" bình luận thực chất là đặt hidden = true. */
+/** A comment under a post. "Deleting" a comment actually means setting hidden = true. */
 public class Comment {
 
     private int id;
@@ -12,9 +12,9 @@ public class Comment {
     private boolean hidden;
     private Timestamp createdAt;
 
-    // Dữ liệu JOIN để hiển thị
+    // JOIN data for display
     private String userName;
-    private String postTitle; // tiêu đề bài viết, dùng khi hiển thị ở trang quản lý bình luận
+    private String postTitle; // post title, used on the comment management page
 
     public int getId() {
         return id;

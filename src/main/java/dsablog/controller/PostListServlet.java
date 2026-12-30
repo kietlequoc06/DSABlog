@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Trang danh sách bài viết (/posts): tìm kiếm theo tiêu đề, lọc theo danh mục / độ khó và phân trang.
+ * Post list page (/posts): search by title, filter by category / difficulty, and paginate.
  */
 @WebServlet(name = "PostListServlet", urlPatterns = {"/posts"})
 public class PostListServlet extends HttpServlet {
@@ -44,7 +44,7 @@ public class PostListServlet extends HttpServlet {
             try {
                 categoryId = Integer.valueOf(catParam.trim());
             } catch (NumberFormatException ignored) {
-                // Tham số category không hợp lệ -> bỏ qua lọc danh mục
+                // Invalid category parameter -> skip category filtering
                 categoryId = null;
             }
         }
@@ -53,7 +53,7 @@ public class PostListServlet extends HttpServlet {
         if (difficulty != null) {
             difficulty = difficulty.trim().toUpperCase();
             if (!VALID_DIFFICULTIES.contains(difficulty)) {
-                // Chỉ chấp nhận EASY/MEDIUM/HARD, ngoài ra coi như không lọc
+                // Only accept EASY/MEDIUM/HARD; otherwise, do not apply difficulty filtering
                 difficulty = null;
             }
         }

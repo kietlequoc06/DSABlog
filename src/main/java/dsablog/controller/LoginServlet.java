@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Xử lý đăng nhập tài khoản (/login).
+ * Handle account login (/login).
  */
 @WebServlet(name = "LoginServlet", urlPatterns = {"/login"})
 public class LoginServlet extends HttpServlet {
@@ -64,7 +64,7 @@ public class LoginServlet extends HttpServlet {
             }
 
             if (!valid) {
-                // Thông báo chung chung để không làm lộ sự tồn tại của email
+                // Use a generic message to avoid revealing whether the email address exists
                 request.setAttribute("error", "Email hoặc mật khẩu không đúng.");
                 request.setAttribute("email", email);
                 request.setAttribute("returnUrl", returnUrl);
@@ -72,7 +72,7 @@ public class LoginServlet extends HttpServlet {
                 return;
             }
 
-            // Đăng nhập thành công: hủy session cũ và tạo mới để chống session fixation
+            // After successful login: invalidate the old session and create a new one to prevent session fixation
             HttpSession oldSession = request.getSession(false);
             if (oldSession != null) {
                 oldSession.invalidate();
@@ -81,7 +81,7 @@ public class LoginServlet extends HttpServlet {
             newSession.setAttribute("loggedUser", auth.getUser());
             CsrfUtil.rotateToken(newSession);
 
-            // Chuyển hướng an toàn chống Open Redirect
+            // Redirect safely to prevent open redirects
             String redirectTarget = sanitizeReturnUrl(returnUrl, request.getContextPath());
             response.sendRedirect(redirectTarget);
 
@@ -91,7 +91,7 @@ public class LoginServlet extends HttpServlet {
     }
 
     /**
-     * Chỉ chấp nhận đường dẫn nội bộ (bắt đầu bằng / và không bắt đầu bằng // hoặc chứa dấu gạch chéo ngược).
+     * Only accept internal paths (starting with /, not starting with //, and not containing backslashes).
      */
     private String sanitizeReturnUrl(String returnUrl, String contextPath) {
         if (returnUrl == null || returnUrl.isBlank()) {

@@ -1,6 +1,6 @@
-/* DSA Blog - style bổ sung ngoài Bootstrap */
+/* DSA Blog - additional styles beyond Bootstrap */
 
-/* Nhãn độ khó (tên class khớp với giá trị cột Post.difficulty) */
+/* Difficulty labels (class names match values in the Post.difficulty column) */
 .difficulty-EASY   {
     background-color: #198754;
     color: #fff;
@@ -14,7 +14,7 @@
     color: #fff;
 }
 
-/* Thẻ bài viết nhích lên nhẹ khi rê chuột */
+/* Slightly lift post cards on hover */
 .post-card {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -23,7 +23,7 @@
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
 }
 
-/* Định dạng nội dung bài viết render từ Markdown */
+/* Format post content rendered from Markdown */
 .post-content {
     line-height: 1.75;
     font-size: 1.05rem;
@@ -61,14 +61,14 @@
     border-radius: 4px;
     font-size: 0.9em;
 }
-/* Bảng quản lý bình luận */
+/* Comment management table */
 .comment-table {
     width: 100%;
     min-width: 1000px;
     table-layout: fixed;
 }
 
-/* Nội dung bình luận */
+/* Comment content */
 .comment-content {
     width: 100%;
     max-height: 120px;
